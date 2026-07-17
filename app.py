@@ -1,3 +1,4 @@
+import os
 import gradio as gr
 import numpy as np
 import torch
@@ -17,7 +18,7 @@ class SimpleLSTM(nn.Module):
         out = out[:, -1, :]
         return self.fc(out)
 
-# ============ Load Models (runs once when the Space starts) ============
+# ============ Load Models (runs once when the app starts) ============
 pose_model = YOLO('yolov8n-pose.pt')
 
 model_lstm = SimpleLSTM()
@@ -96,4 +97,4 @@ demo = gr.Interface(
 )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
