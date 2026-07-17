@@ -1,0 +1,6 @@
+gradio
+torch
+numpy
+matplotlib
+ultralytics
+opencv-python-headless
